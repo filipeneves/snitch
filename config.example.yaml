@@ -1,0 +1,40 @@
+# snitch — SSH connection manager
+
+providers:
+  # Local SSH config file (~/.ssh/config)
+  ssh_config:
+    enabled: true
+    # path: "~/.ssh/config"  # optional, uses default location
+
+  # Bitwarden (requires the 'bw' CLI, logged-in and unlocked)
+  # Snitch reads all items of the "SSH Key" type from your vault.
+  # Create entries using Bitwarden's built-in SSH Key item type and add
+  # the following custom fields to each item so snitch can connect:
+  #   Host  — hostname or IP address   (required)
+  #   User  — SSH login username        (required)
+  #   Port  — SSH port                  (optional, default 22)
+  #
+  # By default snitch recognises common field name aliases
+  # (e.g. "host", "hostname", "server" all map to the host).
+  # Use the 'fields' block below to pin exact custom field names
+  # if your vault entries use different names.
+  bitwarden:
+    enabled: false
+    # fields:
+    #   host: "Hostname"       # custom field name for the host/IP
+    #   user: "SSH User"       # custom field name for the SSH username
+    #   port: "SSH Port"       # custom field name for the port
+    #   password: "SSH Password"  # custom field name for the password
+
+  # Passbolt (requires server credentials)
+  # SSH entries are resources where:
+  #   - URI = hostname or IP
+  #   - Username = SSH user
+  #   - Secret (password) = private key content
+  passbolt:
+    enabled: false
+    # server_url: "https://passbolt.example.com"
+    # private_key_file: "~/.config/snitch/passbolt_key.asc"
+    # passphrase: ""                              # GPG passphrase (direct)
+    # passphrase_env: "SNITCH_PASSBOLT_PASSWORD"  # optional: read passphrase from env var
+    # search: "ssh"         # filter resources by name
